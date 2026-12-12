@@ -60,12 +60,12 @@ All code, CSS, SVG controls and synthesized audio live in index.html. Supplied a
 - photo-095654c8.jpg — chapter 11 battlefield
 - photo-0eba74cf.jpg — chapter 13 temple
 
-Nine owner-supplied anime PNGs now replace the first five duels’ fighters. Remaining characters, locations and effects use the canvas renderer. Supplied artwork was provided by the owner; this repository does not assert third-party redistribution rights for it.
+Fifteen owner-supplied anime PNGs now replace the first eight duels’ fighters. Remaining characters, locations and effects use the canvas renderer. Supplied artwork was provided by the owner; this repository does not assert third-party redistribution rights for it.
 
 ## Diagnostics
 The stage element has a read-only data-status JSON mirror for QA: state, chapter, hero, health, boss health, enemy count, cooldowns and saved unlocks. Every active duel should contain exactly one boss enemy. Diagnostics do not provide a progression bypass.
 
-## Anime sprite slots (edition 3.0)
+## Anime sprite slots (edition 3.1)
 The data-only fighterSlots.heroes and fighterSlots.villains arrays in index.html accept a file path, rendered height and facing. Empty slots retain the existing vector renderer. Add a PNG under assets and set its slot file path to extend the roster without rewriting combat.
 
 Heroes: Young Ninja photo-5a90b7b5.png; Thief Girl photo-499cef29.png; Storm Caller photo-5a18d1b6.png; Kunoichi photo-1a3f7ced.png. Villains: Ghost Imp photo-d89a51c4.png; Skeleton Warrior photo-97f7a68c.png; Lost Soul photo-1c03c034.png; Ghost Ninja photo-736ae4e0.png; Wraith Kunoichi photo-198c1ac1.png.
@@ -75,3 +75,5 @@ The image pipeline preserves existing alpha, flood-clears edge-connected white b
 Animation uses facing flips, breathing/run bob, lean, jump stretch, dash afterimages, attack squash, hurt flash, and overlaid weapon arcs. One supplied pose per fighter is transformed, not a multi-frame hand-drawn animation sheet. Ice-glass touch pads use pale blue rims, power glyphs, press feedback and independent cooldown rings.
 
 Read-only data-sprites diagnostics record ready/failed counts, crop sizes, transparent-pixel counts and render calls.
+
+Additional heroes: Half-Demon photo-55f94060.png; Fire Dancer photo-951e23a1.png; Beast-Tamer with spectral wolf photo-b12c0557.png. Additional villains: Cursed Oni photo-67acdc72.png; Shadow Jester photo-917da838.png; Shadow Assassin photo-eda08d2c.png. Cursed Oni renders at 255 units vs human heroes around 180; Beast-Tamer’s wider combined wolf artwork renders at 191 units high. His duplicate persistent vector wolf is suppressed when the sprite is ready, while his summon skill remains available.
