@@ -4,7 +4,7 @@ A landscape, self-contained HTML/CSS/JavaScript canvas ninja duel game for Mohd 
 
 Play: https://mohdsohailbaig786-lab.github.io/ghost-ninja/
 
-## Edition 5.0
+## Edition 8.0 — 40 sheets / 214 authored frames
 
 - All 13 heroes and 13 villain bosses use owner-supplied sprite images. The Nightmare Demon King is a large cinematic sprite behind the final seal, not a second enemy.
 - All 13 hero demons are summoned with I or the separate demon button. The legendary Frost-Flame Tiger is a large permanent ally in duel 13, **not** the demon-button summon. Young Ninja still summons Frost Flame Imp.
@@ -21,6 +21,7 @@ Play: https://mohdsohailbaig786-lab.github.io/ghost-ninja/
 | Jump / double jump | Space, W or up |
 | Attack / combo | J or Z |
 | Dash | K or X |
+| Hold guard | B or Shift |
 | Ultimate | U |
 | Summon hero demon | I |
 | Pause | P or Escape |
@@ -47,11 +48,11 @@ Samurai Wraith is vulnerable while moving, not while standing still. Watch attac
 
 ## Art pipeline
 
-All 53 roster images and the original 10 supplied title/group/UI/location artworks are under assets. Source PNGs are preserved. At load, existing alpha is preserved, edge-connected white is removed, and opaque painted backgrounds use an edge-barrier matte. Transparent margins are cropped; textures are resized to bounded GPU dimensions. Three images are processed at a time to reduce memory spikes. The title displays loading progress and combat waits for the complete roster. No external image service, library, CDN, build step or audio file is required.
+All 27 six-pose sheets and 13 four-pose common sheets, 53 roster images and the original 10 supplied title/group/UI/location artworks are under assets. Source image files are preserved. At load, existing alpha is preserved, edge-connected white is removed, and opaque painted backgrounds use an edge-barrier matte. Transparent margins are cropped; textures are resized to bounded GPU dimensions. Three images are processed at a time to reduce memory spikes. The title displays loading progress and combat waits for the complete roster. No external image service, library, CDN, build step or audio file is required.
 
-Sprites use facing flips, breathing/run bob, lean, jump stretch, attack squash, dash afterimages and hurt flashes, plus canvas weapon arcs and particles. These transform the supplied poses; they are not multi-frame hand-drawn animation sheets. Fighter rendering no longer falls back to vector figures. Companion rendering is sprite-based; effects and projectiles remain procedural.
+Sprites use facing flips, breathing/run bob, lean, jump stretch, attack squash, dash afterimages and hurt flashes, plus canvas weapon arcs and particles. Fighters with pose sheets use six authored state frames (ready, run, jump, attack, hurt and ultimate), sliced from the supplied 3-column by 2-row sheets and cleaned/cropped per cell. Transform animation and effects add motion between state changes. Each moving/running state currently has one authored pose, not a fully hand-drawn multi-frame walk cycle. The single-sprite transform path remains a fallback if a frame is unavailable. Fighter rendering no longer falls back to vector figures. Companion rendering is sprite-based; effects and projectiles remain procedural.
 
-The data-only fighterSlots object covers heroes, villains, cinematics, demons, beasts and lore. Add a PNG path, name and display height to extend a slot. Lore slots are read only by menu/codex construction.
+The poseFiles registry maps each fighter to its six-pose sheet; data-poses reports loaded sheets, frame counts, failures and actual authored-frame usage. The data-only fighterSlots object covers heroes, villains, cinematics, demons, beasts and lore. Add a PNG path, name and display height to extend a slot. Lore slots are read only by menu/codex construction.
 
 ## Save and hosting
 
@@ -59,4 +60,8 @@ Progress uses localStorage key ghost-ninja-v1. It is local to each browser, does
 
 ## Diagnostics
 
-The stage element exposes read-only data-status and data-sprites JSON for QA: chapter, player/boss state, enemy count, cooldowns, unlocked heroes, ready/failed sprite counts, matte method and render calls. Cinematic King, Tiger and bonus-support render counters are included. Diagnostics do not provide a progression bypass.
+The stage element exposes read-only data-status, data-sprites and data-poses JSON for QA: chapter, player/boss state, enemy count, cooldowns, unlocked heroes, ready/failed sprite counts, matte method and render calls. Cinematic King, Tiger and bonus-support render counters are included. Diagnostics do not provide a progression bypass.
+
+## Shared hero states
+
+Every hero has a second 2x2 sheet: dash, guard, victory, defeat. The commonFiles registry maps these sheets. They use the same per-cell cleanup/crop pipeline and are selected during the corresponding game states. Hold the shield touch pad or B/Shift to guard on the ground: frontal damage is reduced by 70%, movement slows, and attacks require releasing guard. Guard is not invulnerability and does not replace dash invincibility.
