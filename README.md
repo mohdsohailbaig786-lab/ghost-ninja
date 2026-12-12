@@ -1,79 +1,62 @@
-# Ghost Ninja — Frost & Shadow
+# Ghost Ninja — Complete Anime Roster
 
-A self-contained, landscape anime ninja duel game for Mohd Sohail Baig.
+A landscape, self-contained HTML/CSS/JavaScript canvas ninja duel game for Mohd Sohail Baig.
 
-**Play:** https://mohdsohailbaig786-lab.github.io/ghost-ninja/
+Play: https://mohdsohailbaig786-lab.github.io/ghost-ninja/
 
-## Duel edition
-Every chapter is a direct one-on-one arena fight. The villain enters, then FIGHT begins. There are no regular mobs, waves or boss support enemies. The hero’s demon remains an assist skill. In the finale, the Legendary Frost-Flame Tiger assists Young Ninja; the Nightmare Demon King is an atmospheric presence behind the seal, not another fighter. Jester copies and dragon mist are visual/projectile effects, not extra combatants.
+## Edition 5.0
 
-The upgraded canvas art uses layered cel shading, outlines, armor plates, faces and eyes, distinct hair, flowing scarves, detailed weapons and trails. Weapon families have ready, wind-up, strike, recovery, jump, hurt and victory poses. Touch controls use inline SVG icons, glassy circles, character-specific skills and independent cooldown rings. Fullscreen, sound and pause are above the combat button cluster.
-
-## Run
-Open index.html in a modern browser or serve the folder with any static server. No build step, libraries, external CDNs, web fonts or audio files. GitHub Pages deploys main / root.
+- All 13 heroes and 13 villain bosses use owner-supplied sprite images. The Nightmare Demon King is a large cinematic sprite behind the final seal, not a second enemy.
+- All 13 hero demons are summoned with I or the separate demon button. The legendary Frost-Flame Tiger is a large permanent ally in duel 13, **not** the demon-button summon. Young Ninja still summons Frost Flame Imp.
+- Twelve villain demon sprites appear beside their villains in the codex and chapter introductions. They are **lore only**: they are never added to combat enemies, projectiles or damage logic.
+- Every chapter is a direct 1v1 duel. No regular mobs, waves or boss helper enemies.
+- Illusionist Kunoichi unlocks after duel 7; Blind Swordsman after duel 11. Both are replay choices and lend spectral aid during finale demon assists when awakened. Existing saves migrate to the earlier unlock thresholds.
+- Polished circular ice-glass controls use SVG glyphs, keyboard hints and independent ultimate/demon cooldown rings. Utilities stay above combat controls.
 
 ## Controls
-| Action | Keyboard | Touch |
-| --- | --- | --- |
-| Move | A / D or arrows | Left / right arrows |
-| Jump, double jump | Space / W / up | Jump icon |
-| Combo / bow | J / Z, hold to chain | Attack, hold |
-| Dash / recovery cancel | K / X | Dash icon |
-| Ultimate | U | Unique upper skill icon |
-| Demon assist | I | Unique demon icon |
-| Pause | P / Escape | Pause |
 
-Hold jump for height. Dash grants brief invulnerability and cancels attack recovery. Attacks have a wind-up before damage; the third combo hit is heavy. Skills have separate cooldowns. Watch the villain’s warning ring. Jump over ground shockwaves. Samurai Wraith is immune while still and vulnerable during attack dashes. Gold is score, never shop currency; green spirit orbs heal.
+| Action | Keyboard |
+|---|---|
+| Move | A/D or arrows |
+| Jump / double jump | Space, W or up |
+| Attack / combo | J or Z |
+| Dash | K or X |
+| Ultimate | U |
+| Summon hero demon | I |
+| Pause | P or Escape |
 
-## Thirteen chapters
-| Chapter | Assigned hero | Villain | Arena |
-| --- | --- | --- | --- |
-| 1 | Young Ninja | Ghost Imp | Broken village gate |
-| 2 | Thief Girl | Skeleton Warrior | Misty abandoned field |
-| 3 | Storm Caller | Lost Soul | Quiet ruined alley |
-| 4 | Young Ninja | Ghost Ninja | Abandoned old fort |
-| 5 | Kunoichi | Wraith Kunoichi | Misty lake |
-| 6 | Half-Demon | Cursed Oni | Black mines |
-| 7 | Fire Dancer | Shadow Jester | Abandoned carnival |
-| 8 | Beast-Tamer | Shadow Assassin | Dark underground tunnels |
-| 9 | Archer | Venom Witch | Wilted garden |
-| 10 | Engineer | Thunder Oni | Stormy mountain peak |
-| 11 | Veteran | Samurai Wraith | Burning ghost battlefield |
-| 12 | Gentle Giant | Demon General | Ruined temple approach |
-| 13 | Young Ninja + Legendary Frost-Flame Tiger | Spectral Dragon | Inside the ruined temple |
+Touch controls mirror these actions. Sound starts after interaction, with a mute toggle. Portrait phones show a rotate prompt. Fullscreen/orientation locking depends on browser support.
 
-Winning awakens the chapter’s hero and unlocks the next chapter. Replay cleared chapters with any awakened hero. Bonus heroes: Illusionist Kunoichi after chapter 12; Blind Swordsman after chapter 13. No character shop. Beast-Tamer has a persistent spectral wolf; summoning adds his pup assist.
+## Chapters
 
-## Save, sound and screens
-Progress uses localStorage key ghost-ninja-v1. It stays in this browser and does not sync across devices. Clearing site data removes progress; browser privacy settings may prevent saving. Sound is synthesized with WebAudio after interaction and has a mute toggle. The stage is always 16:9. Portrait phones display a rotate prompt. Fullscreen/landscape locking depends on browser support.
+1. Young Ninja vs Ghost Imp — broken village gate
+2. Thief Girl vs Skeleton Warrior — misty abandoned field
+3. Storm Caller vs Lost Soul — quiet ruined alley
+4. Young Ninja vs Ghost Ninja — abandoned old fort
+5. Kunoichi vs Wraith Kunoichi — misty lake
+6. Half-Demon vs Cursed Oni — black mines
+7. Fire Dancer vs Shadow Jester — abandoned carnival
+8. Beast-Tamer vs Shadow Assassin — dark underground tunnels
+9. Archer vs Venom Witch — wilted garden
+10. Engineer vs Thunder Oni — stormy mountain peak
+11. Veteran vs Samurai Wraith — burning ghost battlefield
+12. Gentle Giant vs Demon General — ruined temple approach
+13. Young Ninja vs Spectral Dragon — inside the ruined temple
 
-## Artwork and source
-All code, CSS, SVG controls and synthesized audio live in index.html. Supplied artworks are in assets/:
-- photo-b77353e4.png — title emblem
-- photo-8fd097a1.jpg — cover/story background
-- photo-214eb936.jpg — hero codex
-- photo-b514eabf.jpg — villain codex
-- photo-14d4b6e2.jpg — HUD reference in help
-- photo-72a588e2.jpg — chapter 4 fort
-- photo-5d2de34d.jpg — chapter 7 carnival
-- photo-8b3f765d.jpg — chapter 10 storm
-- photo-095654c8.jpg — chapter 11 battlefield
-- photo-0eba74cf.jpg — chapter 13 temple
+Samurai Wraith is vulnerable while moving, not while standing still. Watch attack tells and use dash invincibility. Hero stats, weapon combos and signature powers differ.
 
-Fifteen owner-supplied anime PNGs now replace the first eight duels’ fighters. Remaining characters, locations and effects use the canvas renderer. Supplied artwork was provided by the owner; this repository does not assert third-party redistribution rights for it.
+## Art pipeline
+
+All 53 roster images and the original 10 supplied title/group/UI/location artworks are under assets. Source PNGs are preserved. At load, existing alpha is preserved, edge-connected white is removed, and opaque painted backgrounds use an edge-barrier matte. Transparent margins are cropped; textures are resized to bounded GPU dimensions. Three images are processed at a time to reduce memory spikes. The title displays loading progress and combat waits for the complete roster. No external image service, library, CDN, build step or audio file is required.
+
+Sprites use facing flips, breathing/run bob, lean, jump stretch, attack squash, dash afterimages and hurt flashes, plus canvas weapon arcs and particles. These transform the supplied poses; they are not multi-frame hand-drawn animation sheets. Fighter rendering no longer falls back to vector figures. Companion rendering is sprite-based; effects and projectiles remain procedural.
+
+The data-only fighterSlots object covers heroes, villains, cinematics, demons, beasts and lore. Add a PNG path, name and display height to extend a slot. Lore slots are read only by menu/codex construction.
+
+## Save and hosting
+
+Progress uses localStorage key ghost-ninja-v1. It is local to each browser, does not sync and can be lost when site data is cleared. No character shop or account is required. GitHub Pages serves main/root. Supplied art was provided by the owner; this repository does not assert third-party redistribution rights.
 
 ## Diagnostics
-The stage element has a read-only data-status JSON mirror for QA: state, chapter, hero, health, boss health, enemy count, cooldowns and saved unlocks. Every active duel should contain exactly one boss enemy. Diagnostics do not provide a progression bypass.
 
-## Anime sprite slots (edition 3.1)
-The data-only fighterSlots.heroes and fighterSlots.villains arrays in index.html accept a file path, rendered height and facing. Empty slots retain the existing vector renderer. Add a PNG under assets and set its slot file path to extend the roster without rewriting combat.
-
-Heroes: Young Ninja photo-5a90b7b5.png; Thief Girl photo-499cef29.png; Storm Caller photo-5a18d1b6.png; Kunoichi photo-1a3f7ced.png. Villains: Ghost Imp photo-d89a51c4.png; Skeleton Warrior photo-97f7a68c.png; Lost Soul photo-1c03c034.png; Ghost Ninja photo-736ae4e0.png; Wraith Kunoichi photo-198c1ac1.png.
-
-The image pipeline preserves existing alpha, flood-clears edge-connected white background, and crops transparent margins once at load. Internal white armor, eyes and blade highlights remain intact. Cleaned transparent canvases are shared by menu portraits and animated duel fighters; originals are retained in assets. No external image service is used.
-
-Animation uses facing flips, breathing/run bob, lean, jump stretch, dash afterimages, attack squash, hurt flash, and overlaid weapon arcs. One supplied pose per fighter is transformed, not a multi-frame hand-drawn animation sheet. Ice-glass touch pads use pale blue rims, power glyphs, press feedback and independent cooldown rings.
-
-Read-only data-sprites diagnostics record ready/failed counts, crop sizes, transparent-pixel counts and render calls.
-
-Additional heroes: Half-Demon photo-55f94060.png; Fire Dancer photo-951e23a1.png; Beast-Tamer with spectral wolf photo-b12c0557.png. Additional villains: Cursed Oni photo-67acdc72.png; Shadow Jester photo-917da838.png; Shadow Assassin photo-eda08d2c.png. Cursed Oni renders at 255 units vs human heroes around 180; Beast-Tamer’s wider combined wolf artwork renders at 191 units high. His duplicate persistent vector wolf is suppressed when the sprite is ready, while his summon skill remains available.
+The stage element exposes read-only data-status and data-sprites JSON for QA: chapter, player/boss state, enemy count, cooldowns, unlocked heroes, ready/failed sprite counts, matte method and render calls. Cinematic King, Tiger and bonus-support render counters are included. Diagnostics do not provide a progression bypass.
