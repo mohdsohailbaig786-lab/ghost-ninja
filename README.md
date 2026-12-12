@@ -65,3 +65,7 @@ The stage element exposes read-only data-status, data-sprites and data-poses JSO
 ## Shared hero states
 
 Every hero has a second 2x2 sheet: dash, guard, victory, defeat. The commonFiles registry maps these sheets. They use the same per-cell cleanup/crop pipeline and are selected during the corresponding game states. Hold the shield touch pad or B/Shift to guard on the ground: frontal damage is reduced by 70%, movement slows, and attacks require releasing guard. Guard is not invulnerability and does not replace dash invincibility.
+
+
+## Illustrated controls and arenas (10.0)
+All 13 chapters now use the supplied local background artworks. Touch controls use cut-out artwork: a drag joystick with a separate moving knob, attack, jump and dash pads, and unique ultimate/demon image pairs for every hero. Drag up on the joystick or use Jump; A/D and arrow keys remain available. Cooldown rings, guard, keyboard hints and press feedback remain active. UI artwork is cropped to transparent circular textures at runtime from repository-local source images.
